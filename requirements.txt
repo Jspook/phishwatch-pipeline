@@ -1,0 +1,5 @@
+duckdb>=2.0.1
+requests>=2.31
+scikit-learn>=1.4
+pandas>=2.0
+tldextract>=5.1

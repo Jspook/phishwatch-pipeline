@@ -1,0 +1,29 @@
+# Scheduled fetch workflow, kept OUT of .github/workflows on purpose.
+#
+# It commits the downloaded feed into data/. That is fine in a PRIVATE repo,
+# but in a public repo it would republish OpenPhish data, which their terms
+# forbid. To use it: copy this file to .github/workflows/fetch.yml in your own
+# PRIVATE repo (or private fork) and remove `data/` from .gitignore there.
+name: fetch-feed
+on:
+  schedule:
+    - cron: "17 1,12 * * *"  # 01:17 and 12:17 UTC; off the top of the hour, when GitHub drops more scheduled runs
+  workflow_dispatch:
+permissions:
+  contents: write            # lets the job push the new snapshot
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - run: python fetch_feed.py
+      - run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add -f data/
+          git commit -m "Add feed snapshot" || echo "nothing to commit"
+          git push
