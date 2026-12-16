@@ -1,5 +1,7 @@
 # phishwatch-pipeline
 
+**English** | [ภาษาไทย](README.th.md)
+
 A small data pipeline that collects the free [OpenPhish](https://openphish.com/) community feed twice a day, loads it into [DuckDB](https://duckdb.org/), measures how long each phishing host stays listed, and tests whether a simple host-name classifier gets worse on newer days (concept drift).
 
 > **No data in this repo.** OpenPhish's [terms](https://openphish.com/terms.html) allow personal and research use but forbid redistributing the feed. This public repo holds only the code. To run it, fetch your own copy of the feed (see [Quick start](#quick-start)).
