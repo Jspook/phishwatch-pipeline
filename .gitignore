@@ -1,0 +1,14 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+.vscode/
+
+# Feed data: OpenPhish terms forbid redistribution. Never commit it.
+data/
+*.duckdb
+*.duckdb.wal
+
+# Third-party lists (Tranco) and files made from them
+external/
+benign_hosts.txt
